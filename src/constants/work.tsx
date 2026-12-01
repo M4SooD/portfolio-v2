@@ -6,6 +6,7 @@ export type ProjectKind = 'professional' | 'independent';
 
 export interface Project {
   num: string;
+  slug: string;
   category: string;
   title: string;
   description: string;
@@ -24,6 +25,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     num: '01',
+    slug: 'rbtex',
     category: 'Crypto exchange & payments',
     title: 'RBTex',
     description:
@@ -48,6 +50,7 @@ export const projects: Project[] = [
   },
   {
     num: '02',
+    slug: 'divanhr',
     category: 'Enterprise HR SaaS',
     title: 'Pendar Ideas · DivanHR',
     description:
@@ -72,6 +75,7 @@ export const projects: Project[] = [
   },
   {
     num: '03',
+    slug: 'bitbine',
     category: 'High-frequency trading platform',
     title: 'Bitbine',
     description:
@@ -96,6 +100,7 @@ export const projects: Project[] = [
   },
   {
     num: '04',
+    slug: 'imorit',
     category: 'Digital product agency',
     title: 'Imorit',
     description:
@@ -120,6 +125,7 @@ export const projects: Project[] = [
   },
   {
     num: '05',
+    slug: 'telemetry',
     category: 'Real-time data demo',
     title: 'Live Market Telemetry',
     description:
@@ -143,6 +149,7 @@ export const projects: Project[] = [
   },
   {
     num: '06',
+    slug: 'nextjs-enterprise-starter',
     category: 'Architecture & boilerplate',
     title: 'Next.js Enterprise Starter',
     description:

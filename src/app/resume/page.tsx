@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Download } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Experience from '@/components/resume/Experience';
 import Education from '@/components/resume/Education';
@@ -16,13 +17,23 @@ export default function ResumePage() {
   return (
     <section className="section-shell">
       <div className="container">
-        <div className="max-w-3xl">
-          <p className="eyebrow">Experience</p>
-          <h1 className="page-title mt-4">Building better products—and stronger front-end teams.</h1>
-          <p className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
-            A practical track record across crypto, social products, and agency work,
-            with an emphasis on performance, maintainability, and clear collaboration.
-          </p>
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl">
+            <p className="eyebrow">Experience</p>
+            <h1 className="page-title mt-4">Building better products—and stronger front-end teams.</h1>
+            <p className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
+              A practical track record across crypto, social products, and agency work,
+              with an emphasis on performance, maintainability, and clear collaboration.
+            </p>
+          </div>
+          <a
+            href="/assets/Masoud_Mousavi_FrontEnd_Engineer.pdf"
+            download="Masoud_Mousavi_FrontEnd_Engineer.pdf"
+            className="inline-flex h-12 w-fit shrink-0 items-center justify-center gap-2 rounded-full border border-border bg-card/65 px-6 text-sm font-semibold shadow-sm transition hover:border-primary/40 hover:bg-primary/8 hover:text-primary"
+          >
+            Download résumé
+            <Download aria-hidden="true" className="size-4" />
+          </a>
         </div>
 
         <Tabs defaultValue="experience" className="mt-12 grid gap-8 lg:grid-cols-[240px_1fr] lg:items-start">

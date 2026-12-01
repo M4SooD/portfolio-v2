@@ -4,7 +4,7 @@
 
 **An evidence-led portfolio for a Senior Front-End Engineer building real-time fintech and SaaS products.**
 
-[Live portfolio](https://m4sood-dev.vercel.app) · [LinkedIn](https://www.linkedin.com/in/masood-moosavi/) · [Email](mailto:masoud.mousavi.dev@gmail.com)
+[Live portfolio](https://m4sood-dev.vercel.app) · [LinkedIn](https://www.linkedin.com/in/masood-moosavi/) · [Email](mailto:Masoud.Mousavi.dev@gmail.com)
 
 ![Version](https://img.shields.io/badge/version-3.0.0-087A55?style=flat-square)
 [![Quality Gate](https://github.com/M4SooD/portfolio-v2/actions/workflows/quality.yml/badge.svg)](https://github.com/M4SooD/portfolio-v2/actions/workflows/quality.yml)
@@ -26,7 +26,7 @@ The portfolio emphasizes:
 
 - Résumé-backed case studies with measurable performance and reliability outcomes
 - Honest presentation of private company work without exposing proprietary code
-- Public technical proof through the real-time [telemetry dashboard](https://github.com/M4SooD/telemetry-dashboard)
+- Public technical proof through [Live Market Telemetry](https://github.com/M4SooD/telemetry-dashboard) and [Next.js Enterprise Starter](https://github.com/M4SooD/nextjs-enterprise-starter)
 - Responsive, accessible interaction across desktop and mobile
 - Persistent light and dark themes with an accessible keyboard-friendly switch
 - Server-rendered content with minimal client-side JavaScript
@@ -41,8 +41,8 @@ The portfolio emphasizes:
 | RBTex · fintech | Route splitting, lazy loading, tree shaking, and performance budgets | ~30% faster initial load |
 | Bitbine · real-time crypto | Optimized order-book and candlestick transforms | ~50ms reduced to <5ms |
 | Bitbine · release reliability | Jest, Testing Library, and Cypress coverage in CI | ~50% fewer emergency rollbacks |
-| Pendar Ideas · HR SaaS | Phased AngularJS/jQuery-to-React migration | ~30 screens and 70–80% of the portal in five months |
-| Imorit · agency products | Reusable Sass component library | Setup reduced from 4–5 hours to about one hour |
+| Pendar Ideas · HR SaaS | Strangler Fig AngularJS/jQuery-to-React migration & `@ui-core` design system | ~30 screens (75% of portal) in 5 months, zero downtime |
+| Imorit · agency products | Reusable Sass component framework & build starter kit | Setup reduced from ~5 hours to ~1 hour; 90+ Lighthouse |
 
 ## Technical highlights
 

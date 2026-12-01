@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Check, Github, LockKeyhole } from 'lucide-react';
 import type { Swiper as SwiperType } from 'swiper';
@@ -9,14 +9,69 @@ import WorkSlider from './WorkSlider';
 
 const WorkShowcase = () => {
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
+  const swiperRef = useRef<SwiperType | null>(null);
   const project = projects[activeProjectIndex];
+
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('project');
+    if (!slug) return;
+
+    const matchedIndex = projects.findIndex((item) => item.slug === slug);
+    if (matchedIndex > 0) {
+      swiperRef.current?.slideTo(matchedIndex, 0);
+    }
+  }, []);
+
+  const updateProjectUrl = (index: number) => {
+    const nextSlug = projects[index]?.slug;
+    if (!nextSlug) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('project', nextSlug);
+    window.history.replaceState(null, '', url.toString());
+  };
 
   const handleSlideChange = (swiper: SwiperType) => {
     setActiveProjectIndex(swiper.activeIndex);
+    updateProjectUrl(swiper.activeIndex);
+  };
+
+  const handleSelectProject = (index: number) => {
+    setActiveProjectIndex(index);
+    swiperRef.current?.slideTo(index);
+    updateProjectUrl(index);
   };
 
   return (
-    <div className="mt-14 grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
+    <div className="mt-10">
+      <div
+        role="tablist"
+        aria-label="Jump to project"
+        className="flex flex-wrap gap-2"
+      >
+        {projects.map((item, index) => {
+          const isActive = index === activeProjectIndex;
+
+          return (
+            <button
+              key={item.slug}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => handleSelectProject(index)}
+              className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium transition ${
+                isActive
+                  ? 'border-primary bg-primary/12 text-primary'
+                  : 'border-border/80 bg-card/65 text-muted-foreground hover:border-primary/35 hover:text-foreground'
+              }`}
+            >
+              <span className="font-semibold">{item.num}</span>
+              <span>{item.title}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-8 grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
       <article
         className="order-2 lg:order-1 lg:sticky lg:top-28"
         aria-live="polite"
@@ -102,8 +157,18 @@ const WorkShowcase = () => {
       </article>
 
       <div className="order-1 min-w-0 lg:order-2">
-        <WorkSlider projects={projects} handleSlideChange={handleSlideChange} />
+        <WorkSlider
+          projects={projects}
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper;
+            if (activeProjectIndex > 0 && swiper.activeIndex !== activeProjectIndex) {
+              swiper.slideTo(activeProjectIndex, 0);
+            }
+          }}
+          handleSlideChange={handleSlideChange}
+        />
       </div>
+    </div>
     </div>
   );
 };

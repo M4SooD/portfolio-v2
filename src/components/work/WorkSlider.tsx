@@ -10,13 +10,15 @@ import WorkSliderButtons from './WorkSliderButton';
 interface WorkSliderProps {
   projects: Project[];
   handleSlideChange: (swiper: SwiperType) => void;
+  onSwiper?: (swiper: SwiperType) => void;
 }
 
-const WorkSlider = ({ projects, handleSlideChange }: WorkSliderProps) => {
+const WorkSlider = ({ projects, handleSlideChange, onSwiper }: WorkSliderProps) => {
   return (
     <Swiper
       spaceBetween={20}
       slidesPerView={1}
+      onSwiper={onSwiper}
       onSlideChange={handleSlideChange}
       className="overflow-hidden rounded-3xl"
     >
