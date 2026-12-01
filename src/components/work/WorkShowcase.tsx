@@ -143,12 +143,12 @@ const WorkShowcase = () => {
               <Github aria-hidden="true" className="size-4" />
               Source code
             </Link>
-          ) : (
+          ) : project.kind === 'professional' ? (
             <span className="inline-flex h-12 items-center gap-2 rounded-full border border-border/80 bg-card/55 px-5 text-sm font-medium text-muted-foreground">
               <LockKeyhole aria-hidden="true" className="size-4" />
               Private company code
             </span>
-          )}
+          ) : null}
         </div>
 
         <p className="mt-8 text-xs text-muted-foreground">

@@ -49,8 +49,8 @@ const Hero = () => {
               <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
             <a
-              href="/assets/Masoud_Mousavi_FrontEnd_Engineer.pdf"
-              download="Masoud_Mousavi_FrontEnd_Engineer.pdf"
+              href="/assets/Masoud%20Mousavi%20-%20Senior%20Front-End%20Engineer.pdf"
+              download="Masoud Mousavi - Senior Front-End Engineer.pdf"
               className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-border bg-card/65 px-6 text-sm font-semibold shadow-sm transition hover:border-primary/40 hover:bg-primary/8 hover:text-primary"
             >
               Download résumé

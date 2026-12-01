@@ -161,7 +161,7 @@ The project is optimized for Vercel:
 - Project data: `src/constants/work.tsx`
 - Homepage positioning: `src/components/home/Hero.tsx`
 - Theme tokens and global visual system: `src/app/globals.css`
-- Résumé PDF: `public/assets/Masoud_Mousavi_FrontEnd_Engineer.pdf`
+- **Résumé PDF:** `public/assets/Masoud Mousavi - Senior Front-End Engineer.pdf`
 - Social preview image: `public/assets/preview.jpg`
 
 ---

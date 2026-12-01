@@ -147,4 +147,25 @@ export const projects: Project[] = [
       'Small, readable public codebase that demonstrates real-time React fundamentals',
     ],
   },
+  {
+    num: '06',
+    slug: 'song-drop',
+    category: 'PWA & Telegram Mini App',
+    title: 'Song Drop',
+    description:
+      'Serverless Edge music streaming PWA and Telegram Mini App serving 7,143+ tracks with HTTP 206 Range streaming, IndexedDB offline mode, and Cloudflare Edge Cache.',
+    stack: [
+      { name: 'PWA' },
+      { name: 'TypeScript' },
+      { name: 'IndexedDB' },
+      { name: 'Service Workers' },
+      { name: 'Cloudflare Edge' },
+    ],
+    kind: 'independent',
+    highlights: [
+      '7,143+ tracks delivered with HTTP 206 Range streaming and Cloudflare Edge Cache',
+      'Offline-first playback powered by Service Workers and IndexedDB storage',
+      'Built as both an installable PWA and a responsive Telegram Mini App',
+    ],
+  },
 ];
