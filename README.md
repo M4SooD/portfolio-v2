@@ -26,7 +26,7 @@ The portfolio emphasizes:
 
 - Résumé-backed case studies with measurable performance and reliability outcomes
 - Honest presentation of private company work without exposing proprietary code
-- Public technical proof through [Live Market Telemetry](https://github.com/M4SooD/telemetry-dashboard) and [Next.js Enterprise Starter](https://github.com/M4SooD/nextjs-enterprise-starter)
+- Public technical proof through the real-time [Live Market Telemetry](https://github.com/M4SooD/telemetry-dashboard) dashboard
 - Responsive, accessible interaction across desktop and mobile
 - Persistent light and dark themes with an accessible keyboard-friendly switch
 - Server-rendered content with minimal client-side JavaScript

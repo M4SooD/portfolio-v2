@@ -5,7 +5,7 @@ import { projects } from '@/constants/work';
 
 describe('portfolio project data', () => {
   it('keeps project ordering and identifiers unique without beginner templates', () => {
-    expect(projects).toHaveLength(6);
+    expect(projects).toHaveLength(5);
     expect(new Set(projects.map(({ num }) => num)).size).toBe(projects.length);
     expect(projects.map(({ num }) => num)).toEqual([
       '01',
@@ -13,10 +13,11 @@ describe('portfolio project data', () => {
       '03',
       '04',
       '05',
-      '06',
     ]);
     expect(
-      projects.some(({ title }) => ['Nexter', 'Natours', 'Omnifood'].includes(title)),
+      projects.some(({ title }) =>
+        ['Nexter', 'Natours', 'Omnifood', 'Next.js Enterprise Starter'].includes(title),
+      ),
     ).toBe(false);
   });
 

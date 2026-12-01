@@ -147,25 +147,4 @@ export const projects: Project[] = [
       'Small, readable public codebase that demonstrates real-time React fundamentals',
     ],
   },
-  {
-    num: '06',
-    slug: 'nextjs-enterprise-starter',
-    category: 'Architecture & boilerplate',
-    title: 'Next.js Enterprise Starter',
-    description:
-      'A scalable Next.js App Router, TypeScript, and Tailwind CSS starter built around clean feature boundaries, strict linting, and production-ready project conventions.',
-    stack: [
-      { name: 'Next.js' },
-      { name: 'App Router' },
-      { name: 'TypeScript' },
-      { name: 'Tailwind CSS' },
-    ],
-    kind: 'independent',
-    github: 'https://github.com/M4SooD/nextjs-enterprise-starter',
-    highlights: [
-      'App Router architecture with strict TypeScript and modular folder conventions',
-      'Pre-configured ESLint, formatting, and Tailwind CSS design-token setup',
-      'Built as a clean, repeatable foundation for production React and Next.js teams',
-    ],
-  },
 ];
