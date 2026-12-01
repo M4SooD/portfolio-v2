@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Clock3, Mail, MapPin } from 'lucide-react';
+import { Clock3, Mail, MapPin, Phone } from 'lucide-react';
 import ContactForm from '@/components/contact/ContactForm';
 
 export const metadata: Metadata = {
@@ -13,13 +13,19 @@ const contactDetails = [
   {
     icon: Mail,
     label: 'Email',
-    value: 'masoud.mousavi.dev@gmail.com',
-    href: 'mailto:masoud.mousavi.dev@gmail.com',
+    value: 'Masoud.Mousavi.dev@gmail.com',
+    href: 'mailto:Masoud.Mousavi.dev@gmail.com',
+  },
+  {
+    icon: Phone,
+    label: 'Phone',
+    value: '+98 916 823 8775',
+    href: 'tel:+989168238775',
   },
   {
     icon: MapPin,
     label: 'Location',
-    value: 'Tehran, Iran · Remote-friendly',
+    value: 'Tehran, Iran · Remote-ready',
   },
   {
     icon: Clock3,

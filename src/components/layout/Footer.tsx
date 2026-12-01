@@ -7,7 +7,7 @@ export const Footer = () => {
       <div className="container flex flex-col gap-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <p>© 2026 Masoud Mousavi. Built with care and TypeScript.</p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <Link className="inline-flex min-h-11 items-center transition-colors hover:text-primary" href="mailto:masoud.mousavi.dev@gmail.com">
+          <Link className="inline-flex min-h-11 items-center transition-colors hover:text-primary" href="mailto:Masoud.Mousavi.dev@gmail.com">
             Email
           </Link>
           <Link

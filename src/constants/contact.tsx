@@ -11,16 +11,16 @@ export const info: ContactInfoItem[] = [
   {
     icon: <FaPhoneAlt />,
     title: 'Phone',
-    description: '(+98) 916 823 8775',
+    description: '+98 916 823 8775',
   },
   {
     icon: <FaEnvelope />,
     title: 'Email',
-    description: 'masoud.mousavi.dev@gmail.com',
+    description: 'Masoud.Mousavi.dev@gmail.com',
   },
   {
     icon: <FaMapMarkerAlt />,
-    title: 'Address',
-    description: 'Tehran, Shariati, Police Street',
+    title: 'Location',
+    description: 'Tehran, Iran · Remote-ready',
   },
 ];

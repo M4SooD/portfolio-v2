@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     const resend = new Resend(apiKey);
     const { data, error } = await resend.emails.send({
       from: process.env.RESEND_FROM_EMAIL ?? 'Portfolio Contact <onboarding@resend.dev>',
-      to: [process.env.CONTACT_EMAIL ?? 'masoud.mousavi.dev@gmail.com'],
+      to: [process.env.CONTACT_EMAIL ?? 'Masoud.Mousavi.dev@gmail.com'],
       replyTo: contact.email,
       subject: `Portfolio enquiry from ${contact.firstname} ${contact.lastname}`,
       html: `

@@ -79,7 +79,7 @@ export interface Skills {
 export const about: About = {
   title: 'About me',
   description:
-    'I am a Senior Front-End Engineer with 4+ years of experience building real-time fintech and SaaS products. I work across the full front-end lifecycle—from architecture, state design, and reusable component systems to accessibility, testing, performance, and production delivery. My English Literature background also makes clear documentation and cross-functional communication a natural part of how I work.',
+    'Senior Front-End Engineer with 4+ years of experience engineering high-throughput financial platforms, real-time crypto exchanges, and enterprise SaaS systems. Deep technical focus on low-latency state architecture, WebSocket streaming, and Core Web Vitals optimization, with a proven track record leading zero-downtime phased migrations, authoring shared UI component libraries, and establishing automated testing standards.',
   info: [
     {
       fieldName: 'Name',
@@ -98,12 +98,12 @@ export const about: About = {
       fieldValue: 'Tehran, Iran · Remote-ready',
     },
     {
-      fieldName: 'Focus',
-      fieldValue: 'Fintech, SaaS & real-time systems',
+      fieldName: 'Phone',
+      fieldValue: '+98 916 823 8775',
     },
     {
       fieldName: 'Email',
-      fieldValue: 'masoud.mousavi.dev@gmail.com',
+      fieldValue: 'Masoud.Mousavi.dev@gmail.com',
     },
     {
       fieldName: 'Availability',
@@ -111,7 +111,7 @@ export const about: About = {
     },
     {
       fieldName: 'Languages',
-      fieldValue: 'Persian (Native), English (Fluent)',
+      fieldValue: 'Persian (Native), English (C1 / Fluent)',
     },
   ],
 };
@@ -124,55 +124,63 @@ export const experience: Experience = {
     {
       company: 'RBTex',
       position: 'Senior Front-End Developer',
-      duration: 'Dec 2024 – Present',
+      duration: 'Dec 2024 – Present | Remote',
       highlights: [
-        'Own technical design through production for React 19, Next.js, and TypeScript crypto-payment and exchange workflows.',
-        'Improved initial load by ~30% through route-level splitting, lazy loading, tree shaking, and performance budgets.',
-        'Set shared standards for state, components, testing, CI, documentation, code review, and mentoring.',
+        'Architected the core front-end foundation for real-time crypto payment gateways and trading dashboards using Next.js (App Router), React 19, and TypeScript.',
+        'Improved Core Web Vitals and reduced initial bundle load times by ~30% through dynamic route-level code splitting, asset preloading, and tree-shaking optimizations.',
+        'Designed resilient data synchronization patterns using WebSockets and optimistic UI mutations to guarantee real-time balance accuracy during peak payment windows.',
+        'Mentored junior engineers, enforced strict TypeScript typings, and introduced automated PR linting/testing workflows in CI pipelines.',
       ],
     },
     {
       company: 'Pendar Ideas (DivanHR)',
       position: 'Front-End Developer',
-      duration: 'May 2024 – Dec 2024',
+      duration: 'May 2024 – Dec 2024 | Tehran, Iran',
       highlights: [
-        'Proved and delivered a phased AngularJS/jQuery-to-React migration covering ~30 screens and 70–80% of the portal in five months.',
-        'Built a versioned ui-core library of reusable components and hooks with documentation for consistent delivery.',
-        'Shipped the Good Vibes recognition feed, leaderboards, and real-time notifications, contributing to ~5–8% DAU growth.',
+        'Led the technical strategy and phased migration of an enterprise portal from legacy AngularJS/jQuery to React, delivering ~30 complex screens (75% of platform) in 5 months with zero downtime.',
+        'Employed the Strangler Fig pattern with side-by-side routing and granular feature flags for incremental production releases without disrupting enterprise clients.',
+        'Built and published an internal modular design system (@ui-core) and shared custom hooks library, slashing new feature UI turnaround time across squads.',
+        'Architected the "Good Vibes" peer-recognition feed featuring real-time celebratory triggers and leaderboards, driving a 5%–8% uplift in daily active users (DAU).',
       ],
     },
     {
       company: 'Bitbine',
       position: 'Front-End Developer',
-      duration: 'May 2023 – Apr 2024',
+      duration: 'May 2023 – Apr 2024 | Tehran, Iran',
       highlights: [
-        'Built REST and WebSocket data flows with TanStack Query, throttling, snapshot/delta merging, and reconnect backoff.',
-        'Kept order-book and candlestick updates responsive for 2,000–3,000 concurrent users, cutting critical transforms from ~50ms to <5ms.',
-        'Added Jest, React Testing Library, and Cypress coverage in CI, helping reduce emergency rollbacks by ~50%.',
+        'Engineered high-frequency trading interfaces managing 2,000–3,000 concurrent WebSocket sessions with TanStack Query and a custom connection manager supporting exponential backoff and delta-merging.',
+        'Optimized order book and candlestick chart re-renders under ~300 ms market tick updates by implementing Map-based O(1) state structures and memoized transformations, cutting render durations from ~50 ms to < 5 ms.',
+        'Isolated rapid market ticker state streams from order execution forms using Zustand and targeted selectors, eliminating redundant workspace-wide re-renders.',
+        'Established comprehensive testing suites utilizing Jest, React Testing Library, and Cypress E2E workflows in CI, cutting production regression hotfixes and rollbacks by ~50%.',
       ],
     },
     {
-      company: 'IMORIT',
+      company: 'Imorit',
       position: 'Front-End Developer',
-      duration: 'Apr 2022 – Mar 2023',
+      duration: 'Apr 2022 – Mar 2023 | Shiraz, Iran',
       highlights: [
-        'Delivered 20–25 React screens across 5–6 projects from Figma, including robust RTL and mixed-direction layouts.',
-        'Built a branded, animated meeting-booking calendar and reusable Sass component patterns.',
-        'Created a shared component library adopted by three of the next four projects, reducing setup from 4–5 hours to about one hour.',
+        'Delivered ~25 responsive, pixel-perfect web interfaces from Figma designs, utilizing modern CSS Logical Properties for bi-directional (Persian RTL & English LTR) layout stability.',
+        'Developed an interactive, animated corporate meeting-room booking calendar using react-big-calendar, cited as a key differentiator in client satisfaction reviews.',
+        'Standardized a reusable Sass component framework and build starter kit, reducing initial project setup time from ~5 hours to ~1 hour while consistently securing 90+ Google Lighthouse performance scores.',
       ],
     },
   ],
 };
 
 export const education: Education = {
-  title: 'Education',
+  title: 'Education & Training',
   description:
-    'Combining technical expertise with strong analytical and communication skills derived from a diverse academic background.',
+    'Combining technical engineering training with strong analytical and communication skills.',
   items: [
     {
-      institution: 'Shahid Bahonar University',
-      degree: 'Bachelor of English Literature',
+      institution: 'Shahid Bahonar University of Kerman',
+      degree: 'Bachelor of Arts in English Literature',
       duration: '2017 – 2020',
+    },
+    {
+      institution: 'Karademy Professional Institute',
+      degree: 'Full-Stack Web Development Program (MERN Stack)',
+      duration: '2021 – 2022',
     },
   ],
 };

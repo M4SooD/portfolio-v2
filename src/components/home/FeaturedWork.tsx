@@ -28,9 +28,10 @@ export const FeaturedWork = () => {
         </div>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-3">
-          {featuredProjects.map((project) => {
+          {featuredProjects.map((project, index) => {
             const href = project.live ?? project.github ?? '/work';
             const isExternal = href.startsWith('http');
+            const displayNum = String(index + 1).padStart(2, '0');
 
             return (
               <article key={project.num} className="group surface overflow-hidden rounded-3xl">
@@ -86,7 +87,7 @@ export const FeaturedWork = () => {
                         ) : null}
                       </h3>
                       <span className="text-xs uppercase tracking-widest text-muted-foreground">
-                        {project.num}
+                        {displayNum}
                       </span>
                     </div>
                     <p className="mt-3 line-clamp-2 text-sm leading-6 text-muted-foreground">

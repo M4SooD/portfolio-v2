@@ -39,8 +39,8 @@ const services = [
     icon: Blocks,
     title: 'Design systems',
     description:
-      'Accessible, reusable component foundations and practical migration plans that modernize products without stopping feature delivery.',
-    outcomes: ['Versioned UI libraries', 'Storybook', 'Legacy-to-React migration'],
+      'Accessible, reusable component foundations and zero-downtime Strangler Fig migrations that modernize products without stopping feature delivery.',
+    outcomes: ['@ui-core design system', 'Storybook', 'Strangler Fig migrations'],
   },
 ];
 

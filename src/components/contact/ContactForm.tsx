@@ -209,8 +209,8 @@ const ContactForm = () => {
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-sm text-xs leading-5 text-muted-foreground">
           Prefer email? Write directly to{' '}
-          <a className="text-foreground underline decoration-primary/50 underline-offset-4" href="mailto:masoud.mousavi.dev@gmail.com">
-            masoud.mousavi.dev@gmail.com
+          <a className="text-foreground underline decoration-primary/50 underline-offset-4" href="mailto:Masoud.Mousavi.dev@gmail.com">
+            Masoud.Mousavi.dev@gmail.com
           </a>
         </p>
         <Button

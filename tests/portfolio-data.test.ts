@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { projects } from '@/constants/work';
 
 describe('portfolio project data', () => {
-  it('keeps project ordering and identifiers unique', () => {
-    expect(projects).toHaveLength(8);
+  it('keeps project ordering and identifiers unique without beginner templates', () => {
+    expect(projects).toHaveLength(6);
     expect(new Set(projects.map(({ num }) => num)).size).toBe(projects.length);
     expect(projects.map(({ num }) => num)).toEqual([
       '01',
@@ -14,9 +14,10 @@ describe('portfolio project data', () => {
       '04',
       '05',
       '06',
-      '07',
-      '08',
     ]);
+    expect(
+      projects.some(({ title }) => ['Nexter', 'Natours', 'Omnifood'].includes(title)),
+    ).toBe(false);
   });
 
   it('uses the public RBTex brand name and website', () => {

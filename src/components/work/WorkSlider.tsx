@@ -35,16 +35,18 @@ const WorkSlider = ({ projects, handleSlideChange }: WorkSliderProps) => {
                   sizes="(min-width: 1280px) 680px, (min-width: 1024px) 56vw, (max-width: 639px) 50vw, calc(100vw - 40px)"
                 />
               ) : (
-                <div className="absolute inset-0 grid place-items-center p-8 text-center">
-                  <div>
+                <div className="absolute inset-0 grid place-items-center p-6 pb-16 text-center sm:p-8">
+                  <div className="min-w-0 max-w-full">
                     <p className="text-xs uppercase tracking-[0.25em] text-primary">
                       {project.kind === 'professional' ? 'Professional work' : 'Interface study'}
                     </p>
-                    <p className="mt-4 text-2xl font-semibold tracking-tight sm:text-4xl">{project.title}</p>
+                    <p className="mt-3 text-xl font-semibold tracking-tight text-balance sm:mt-4 sm:text-3xl lg:text-4xl">
+                      {project.title}
+                    </p>
                     {project.role ? (
                       <p className="mt-3 text-sm text-muted-foreground">{project.role}</p>
                     ) : null}
-                    <div className="mx-auto mt-6 h-px w-24 bg-linear-to-r from-transparent via-primary to-transparent" />
+                    <div className="mx-auto mt-4 h-px w-24 bg-linear-to-r from-transparent via-primary to-transparent sm:mt-6" />
                   </div>
                 </div>
               )}
