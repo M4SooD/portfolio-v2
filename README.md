@@ -26,7 +26,7 @@ The portfolio emphasizes:
 
 - Résumé-backed case studies with measurable performance and reliability outcomes
 - Honest presentation of private company work without exposing proprietary code
-- Public technical proof through the real-time [Live Market Telemetry](https://github.com/M4SooD/telemetry-dashboard) dashboard
+- Public technical proof through [Song Drop](https://github.com/M4SooD/song-drop) ([live app](https://the-song-drop.masdood123.workers.dev/)), a Serverless Edge music streaming PWA & Telegram Mini App
 - Responsive, accessible interaction across desktop and mobile
 - Persistent light and dark themes with an accessible keyboard-friendly switch
 - Server-rendered content with minimal client-side JavaScript
@@ -78,7 +78,7 @@ src/
 
 ### Prerequisites
 
-- Node.js 20 or newer
+- Node.js 22 or newer
 - npm 10 or newer
 
 ### Installation

@@ -22,7 +22,7 @@ export default function ResumePage() {
             <p className="eyebrow">Experience</p>
             <h1 className="page-title mt-4">Building better products—and stronger front-end teams.</h1>
             <p className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
-              A practical track record across crypto, social products, and agency work,
+              A practical track record across fintech, enterprise HR SaaS, and agency products,
               with an emphasis on performance, maintainability, and clear collaboration.
             </p>
           </div>

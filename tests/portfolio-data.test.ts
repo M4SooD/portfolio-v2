@@ -5,7 +5,7 @@ import { projects } from '@/constants/work';
 
 describe('portfolio project data', () => {
   it('keeps project ordering and identifiers unique without beginner templates', () => {
-    expect(projects).toHaveLength(6);
+    expect(projects).toHaveLength(5);
     expect(new Set(projects.map(({ num }) => num)).size).toBe(projects.length);
     expect(projects.map(({ num }) => num)).toEqual([
       '01',
@@ -13,11 +13,12 @@ describe('portfolio project data', () => {
       '03',
       '04',
       '05',
-      '06',
     ]);
     expect(
       projects.some(({ title }) =>
-        ['Nexter', 'Natours', 'Omnifood', 'Next.js Enterprise Starter'].includes(title),
+        ['Nexter', 'Natours', 'Omnifood', 'Next.js Enterprise Starter', 'Live Market Telemetry'].includes(
+          title,
+        ),
       ),
     ).toBe(false);
   });
@@ -41,11 +42,8 @@ describe('portfolio project data', () => {
     expect(projects.some(({ title }) => title.includes('Arbitex'))).toBe(false);
   });
 
-  it('provides a live site and local image for each professional case study', () => {
-    const professionalProjects = projects.filter(({ kind }) => kind === 'professional');
-    expect(professionalProjects).toHaveLength(4);
-
-    for (const project of professionalProjects) {
+  it('provides a live site and local image for every project', () => {
+    for (const project of projects) {
       expect(project.live).toMatch(/^https:\/\//);
       expect(project.image).toMatch(/^\/assets\/work\//);
 
@@ -53,5 +51,15 @@ describe('portfolio project data', () => {
       expect(existsSync(assetPath), `${project.title} image is missing`).toBe(true);
       expect(statSync(assetPath).size).toBeGreaterThan(10_000);
     }
+  });
+
+  it('includes Song Drop live demo and public GitHub repository', () => {
+    const songDrop = projects.find(({ slug }) => slug === 'song-drop');
+    expect(songDrop).toMatchObject({
+      title: 'Song Drop',
+      live: 'https://the-song-drop.masdood123.workers.dev/',
+      github: 'https://github.com/M4SooD/song-drop',
+      image: '/assets/work/song-drop.png',
+    });
   });
 });

@@ -54,9 +54,11 @@ const WorkShowcase = () => {
           return (
             <button
               key={item.slug}
+              id={`tab-${item.slug}`}
               type="button"
               role="tab"
               aria-selected={isActive}
+              aria-controls={`panel-${item.slug}`}
               onClick={() => handleSelectProject(index)}
               className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium transition ${
                 isActive
@@ -64,7 +66,7 @@ const WorkShowcase = () => {
                   : 'border-border/80 bg-card/65 text-muted-foreground hover:border-primary/35 hover:text-foreground'
               }`}
             >
-              <span className="font-semibold">{item.num}</span>
+              <span className="font-mono font-semibold">{item.num}</span>
               <span>{item.title}</span>
             </button>
           );
@@ -73,6 +75,9 @@ const WorkShowcase = () => {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
       <article
+        id={`panel-${project.slug}`}
+        role="tabpanel"
+        aria-labelledby={`tab-${project.slug}`}
         className="order-2 lg:order-1 lg:sticky lg:top-28"
         aria-live="polite"
         aria-atomic="true"
@@ -111,6 +116,17 @@ const WorkShowcase = () => {
               </li>
             ))}
           </ul>
+        ) : null}
+
+        {project.architectureNote ? (
+          <div className="mt-6 rounded-2xl border border-primary/15 bg-primary/5 p-4">
+            <p className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.18em] text-primary">
+              Architecture decision
+            </p>
+            <p className="mt-1.5 text-xs leading-6 text-muted-foreground">
+              {project.architectureNote}
+            </p>
+          </div>
         ) : null}
 
         <ul className="mt-7 flex flex-wrap gap-2" aria-label={`${project.title} technology stack`}>

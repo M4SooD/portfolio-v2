@@ -25,6 +25,7 @@ import {
   SiTestinglibrary,
   SiTypescript,
   SiVite,
+  SiVitest,
   SiWebpack,
 } from 'react-icons/si';
 
@@ -236,7 +237,11 @@ export const skills: Skills = {
     },
     {
       icon: <SiSocketdotio />,
-      name: 'WebSockets',
+      name: 'WebSockets & SSE',
+    },
+    {
+      icon: <FaBolt />,
+      name: 'PWA & IndexedDB',
     },
     {
       icon: <SiGraphql />,
@@ -245,6 +250,10 @@ export const skills: Skills = {
     {
       icon: <SiApollographql />,
       name: 'Apollo Client',
+    },
+    {
+      icon: <SiVitest />,
+      name: 'Vitest',
     },
     {
       icon: <SiCypress />,

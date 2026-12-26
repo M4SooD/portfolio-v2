@@ -9,7 +9,9 @@ export interface Project {
   slug: string;
   category: string;
   title: string;
+  summary: string;
   description: string;
+  architectureNote?: string;
   stack: StackItem[];
   kind: ProjectKind;
   image?: string;
@@ -28,8 +30,12 @@ export const projects: Project[] = [
     slug: 'rbtex',
     category: 'Crypto exchange & payments',
     title: 'RBTex',
+    summary:
+      'Real-time crypto payment gateways and trading dashboards with ~30% faster initial load.',
     description:
       'Architected the core front-end foundation for real-time crypto payment gateways and trading dashboards using Next.js (App Router), React 19, and TypeScript.',
+    architectureNote:
+      'Combined route-level code splitting with optimistic balance mutations and WebSocket reconciliation so payment states stay accurate under volatile network conditions.',
     stack: [
       { name: 'Next.js' },
       { name: 'React 19' },
@@ -53,8 +59,12 @@ export const projects: Project[] = [
     slug: 'divanhr',
     category: 'Enterprise HR SaaS',
     title: 'Pendar Ideas · DivanHR',
+    summary:
+      'Zero-downtime Strangler Fig migration of 30+ enterprise screens from AngularJS to React.',
     description:
       'Led the technical strategy and zero-downtime Strangler Fig migration from legacy AngularJS/jQuery to React, alongside an internal @ui-core design system.',
+    architectureNote:
+      'Ran legacy and React routes side-by-side behind granular feature flags so squads could ship modernized modules incrementally without halting enterprise releases.',
     stack: [
       { name: 'React' },
       { name: 'AngularJS' },
@@ -78,8 +88,12 @@ export const projects: Project[] = [
     slug: 'bitbine',
     category: 'High-frequency trading platform',
     title: 'Bitbine',
+    summary:
+      'High-frequency crypto trading UI cutting order-book renders from ~50ms to <5ms.',
     description:
       'Engineered high-frequency spot and futures trading interfaces with resilient WebSocket streaming, Map-based O(1) state structures, and isolated Zustand selectors.',
+    architectureNote:
+      'Replaced array-diffing order books with Map-based O(1) delta merges and isolated volatile price tickers from order forms via atomic Zustand selectors.',
     stack: [
       { name: 'React' },
       { name: 'TanStack Query' },
@@ -103,8 +117,12 @@ export const projects: Project[] = [
     slug: 'imorit',
     category: 'Digital product agency',
     title: 'Imorit',
+    summary:
+      '~25 bi-directional RTL/LTR React interfaces and a reusable Sass starter kit with 90+ Lighthouse.',
     description:
       'Delivered ~25 responsive, pixel-perfect web interfaces from Figma designs with bi-directional Persian RTL & English LTR stability and reusable Sass architecture.',
+    architectureNote:
+      'Standardized CSS Logical Properties across a shared Sass starter kit so Persian RTL and English LTR layouts stayed structurally symmetric without duplicate stylesheets.',
     stack: [
       { name: 'React' },
       { name: 'Sass' },
@@ -125,43 +143,29 @@ export const projects: Project[] = [
   },
   {
     num: '05',
-    slug: 'telemetry',
-    category: 'Real-time data demo',
-    title: 'Live Market Telemetry',
-    description:
-      'A focused React 19 dashboard consuming live Binance ticker streams. Zustand selector subscriptions isolate coin-widget updates while Panda CSS keeps the interface type-safe and responsive.',
-    stack: [
-      { name: 'React 19' },
-      { name: 'TypeScript' },
-      { name: 'Zustand' },
-      { name: 'WebSockets' },
-      { name: 'Panda CSS' },
-    ],
-    kind: 'independent',
-    image: '/assets/work/telemetry-dashboard.png',
-    imageFit: 'contain',
-    github: 'https://github.com/M4SooD/telemetry-dashboard',
-    highlights: [
-      'Live BTC, ETH, SOL, BNB, and XRP ticker streams',
-      'Per-symbol Zustand selectors limit unrelated component updates',
-      'Small, readable public codebase that demonstrates real-time React fundamentals',
-    ],
-  },
-  {
-    num: '06',
     slug: 'song-drop',
     category: 'PWA & Telegram Mini App',
     title: 'Song Drop',
+    summary:
+      'Serverless Edge music streaming PWA & Telegram Mini App serving 7,143+ tracks offline-first.',
     description:
       'Serverless Edge music streaming PWA and Telegram Mini App serving 7,143+ tracks with HTTP 206 Range streaming, IndexedDB offline mode, and Cloudflare Edge Cache.',
+    architectureNote:
+      'Streams audio chunks via HTTP 206 Range requests through Cloudflare Workers Edge Cache while persisting offline tracks and playback state in IndexedDB + Service Workers.',
     stack: [
-      { name: 'PWA' },
       { name: 'TypeScript' },
+      { name: 'Cloudflare Workers' },
+      { name: 'PWA' },
       { name: 'IndexedDB' },
-      { name: 'Service Workers' },
-      { name: 'Cloudflare Edge' },
+      { name: 'HTTP 206 Streaming' },
     ],
     kind: 'independent',
+    image: '/assets/work/song-drop.png',
+    live: 'https://the-song-drop.masdood123.workers.dev/',
+    liveLabel: 'Launch live app',
+    github: 'https://github.com/M4SooD/song-drop',
+    role: 'Creator & Architect',
+    period: 'Open-Source · Live',
     highlights: [
       '7,143+ tracks delivered with HTTP 206 Range streaming and Cloudflare Edge Cache',
       'Offline-first playback powered by Service Workers and IndexedDB storage',

@@ -87,7 +87,7 @@ const ContactForm = () => {
           <span aria-hidden="true" className="text-primary">
             *
           </span>
-          .
+          <span className="sr-only">an asterisk</span>.
         </p>
       </div>
 

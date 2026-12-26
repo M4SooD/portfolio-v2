@@ -65,7 +65,7 @@ const Hero = () => {
             </div>
             <Socials
               containerStyles="flex items-center gap-2"
-              iconStyles="grid size-10 place-items-center rounded-full border border-border bg-card/65 text-muted-foreground shadow-sm transition hover:-translate-y-0.5 hover:border-primary/35 hover:text-primary"
+              iconStyles="grid size-11 place-items-center rounded-full border border-border bg-card/65 text-muted-foreground shadow-sm transition hover:-translate-y-0.5 hover:border-primary/35 hover:text-primary"
             />
           </div>
         </div>
@@ -75,9 +75,9 @@ const Hero = () => {
         </div>
       </div>
 
-      <div className="container mt-14 lg:mt-8">
+      <div className="container mt-14 lg:mt-10">
         <div className="surface flex flex-wrap items-center gap-x-7 gap-y-3 rounded-2xl px-5 py-4 text-xs text-muted-foreground sm:px-6">
-          <span className="font-semibold uppercase tracking-[0.16em] text-foreground">
+          <span className="font-mono font-semibold uppercase tracking-[0.16em] text-foreground">
             Core stack
           </span>
           {strengths.map((strength) => (

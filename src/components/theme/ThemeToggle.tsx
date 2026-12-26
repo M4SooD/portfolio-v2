@@ -13,7 +13,7 @@ export const ThemeToggle = () => {
       aria-label="Toggle color theme"
       title="Toggle color theme"
       onClick={() => setTheme(nextTheme)}
-      className="relative grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl border border-border/80 bg-card/75 text-foreground shadow-sm transition-colors hover:border-primary/45 hover:bg-primary/10 hover:text-primary"
+      className="relative grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl border border-border/80 bg-card/75 text-foreground shadow-sm transition-colors [@media(hover:hover)]:hover:border-primary/45 [@media(hover:hover)]:hover:bg-primary/10 [@media(hover:hover)]:hover:text-primary"
     >
       <Sun
         aria-hidden="true"

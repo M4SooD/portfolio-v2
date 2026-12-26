@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { projects } from '@/constants/work';
 import rbtexPreview from '../../../public/assets/work/rbtex.jpg';
+import songDropPreview from '../../../public/assets/work/song-drop.png';
 
 export const FeaturedWork = () => {
   const featuredProjects = [projects[0], projects[2], projects[4]];
@@ -29,77 +30,68 @@ export const FeaturedWork = () => {
 
         <div className="mt-10 grid gap-5 lg:grid-cols-3">
           {featuredProjects.map((project, index) => {
-            const href = project.live ?? project.github ?? '/work';
-            const isExternal = href.startsWith('http');
+            const href = `/work?project=${project.slug}`;
             const displayNum = String(index + 1).padStart(2, '0');
+            const staticSrc =
+              project.slug === 'rbtex'
+                ? rbtexPreview
+                : project.slug === 'song-drop'
+                  ? songDropPreview
+                  : null;
 
             return (
-              <article key={project.num} className="group surface overflow-hidden rounded-3xl">
-                <Link
-                  href={href}
-                  target={isExternal ? '_blank' : undefined}
-                  rel={isExternal ? 'noopener noreferrer' : undefined}
-                  className="block"
-                >
+              <article
+                key={project.slug}
+                className="group surface flex flex-col overflow-hidden rounded-3xl transition duration-300 hover:-translate-y-1 hover:border-primary/30"
+              >
+                <Link href={href} prefetch={false} className="flex h-full flex-col">
                   <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
                     {project.image ? (
                       <Image
-                        src={project.num === '01' ? rbtexPreview : project.image}
+                        src={staticSrc ?? project.image}
                         alt={`${project.title} project preview`}
                         fill
-                        placeholder={project.num === '01' ? 'blur' : 'empty'}
+                        placeholder={staticSrc ? 'blur' : 'empty'}
                         sizes="(min-width: 1280px) 385px, (min-width: 1024px) 31vw, calc(100vw - 40px)"
                         className={`${
                           project.imageFit === 'contain'
                             ? 'object-contain p-10'
-                            : 'object-cover'
+                            : 'object-cover object-top'
                         } transition duration-500 group-hover:scale-[1.03]`}
                       />
-                    ) : (
-                      <div className="absolute inset-0 grid place-items-center bg-linear-to-br from-primary/12 via-[#111923] to-[#0b0f15] p-6 text-center text-white">
-                        <div>
-                          <p className="text-[0.68rem] font-medium uppercase tracking-[0.24em] text-primary">
-                            {project.kind === 'professional'
-                              ? 'Professional work'
-                              : 'Open-source proof'}
-                          </p>
-                          <p className="mt-3 text-2xl font-semibold tracking-[-0.04em]">
-                            {project.title}
-                          </p>
-                          {project.role ? (
-                            <p className="mt-2 text-xs text-white/65">
-                              {project.role}
-                            </p>
-                          ) : null}
-                        </div>
-                      </div>
-                    )}
-                    <div className="absolute right-4 top-4 grid size-10 place-items-center rounded-full border border-white/15 bg-black/50 text-white backdrop-blur-md transition group-hover:bg-primary group-hover:text-primary-foreground">
+                    ) : null}
+                    <div className="absolute left-4 top-4 rounded-full border border-white/15 bg-black/60 px-3 py-1 font-mono text-[0.68rem] font-medium text-white/90 backdrop-blur-md">
+                      {project.kind === 'independent' ? 'Open-source · Live' : 'Case study'}
+                    </div>
+                    <div className="absolute right-4 top-4 grid size-10 place-items-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur-md transition group-hover:bg-primary group-hover:text-primary-foreground">
                       <ArrowUpRight aria-hidden="true" className="size-4" />
                     </div>
                   </div>
-                  <div className="p-6">
+                  <div className="flex flex-1 flex-col p-6">
                     <div className="flex items-center justify-between gap-4">
-                      <h3 className="text-xl font-semibold tracking-tight">
+                      <h3 className="text-xl font-semibold tracking-tight transition-colors group-hover:text-primary">
                         {project.title}
-                        {isExternal ? (
-                          <span className="sr-only"> (opens in a new tab)</span>
-                        ) : null}
                       </h3>
-                      <span className="text-xs uppercase tracking-widest text-muted-foreground">
+                      <span className="font-mono text-xs tracking-widest text-muted-foreground">
                         {displayNum}
                       </span>
                     </div>
-                    <p className="mt-3 line-clamp-2 text-sm leading-6 text-muted-foreground">
-                      {project.description}
+                    <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                      {project.summary}
                     </p>
-                    <ul className="mt-5 flex flex-wrap gap-2">
-                      {project.stack.slice(0, 3).map((item) => (
-                        <li key={item.name} className="text-xs text-primary">
-                          {item.name}
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+                      <ul className="flex flex-wrap gap-x-3 gap-y-1">
+                        {project.stack.slice(0, 3).map((item) => (
+                          <li key={item.name} className="font-mono text-[0.72rem] text-primary">
+                            {item.name}
+                          </li>
+                        ))}
+                      </ul>
+                      <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
+                        Details
+                        <ArrowRight aria-hidden="true" className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                      </span>
+                    </div>
                   </div>
                 </Link>
               </article>

@@ -5,7 +5,7 @@ import { ArrowRight, Blocks, Gauge, LayoutTemplate, Workflow } from 'lucide-reac
 export const metadata: Metadata = {
   title: 'Expertise',
   description:
-    'Front-end engineering expertise across React, Next.js, Angular, design systems, state architecture, and web performance.',
+    'Front-end engineering expertise across React, Next.js, TypeScript, design systems, state architecture, and web performance.',
   alternates: { canonical: '/services' },
 };
 
@@ -15,7 +15,7 @@ const services = [
     icon: LayoutTemplate,
     title: 'Product front-end development',
     description:
-      'Production-grade React, Next.js, and Angular interfaces that translate complex requirements into clear, responsive product experiences.',
+      'Production-grade React, Next.js, and TypeScript interfaces that translate complex requirements into clear, responsive product experiences.',
     outcomes: ['Responsive UI', 'Accessibility', 'SSR & App Router'],
   },
   {
