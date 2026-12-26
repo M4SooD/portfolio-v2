@@ -1,11 +1,6 @@
 import type { Metadata } from 'next';
-import { getImageProps } from 'next/image';
 import { LockKeyhole } from 'lucide-react';
 import WorkShowcase from '@/components/work/WorkShowcase';
-import rbtexPreview from '../../../public/assets/work/rbtex.jpg';
-
-const workImageSizes =
-  '(min-width: 1280px) 680px, (min-width: 1024px) 56vw, (max-width: 639px) 50vw, calc(100vw - 40px)';
 
 export const metadata: Metadata = {
   title: 'Selected Work',
@@ -15,25 +10,8 @@ export const metadata: Metadata = {
 };
 
 export default function WorkPage() {
-  const {
-    props: { sizes, srcSet },
-  } = getImageProps({
-    src: rbtexPreview,
-    alt: '',
-    fill: true,
-    quality: 75,
-    sizes: workImageSizes,
-  });
-
   return (
     <section className="section-shell">
-      <link
-        rel="preload"
-        as="image"
-        imageSrcSet={srcSet}
-        imageSizes={sizes}
-        fetchPriority="high"
-      />
       <div className="container">
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <div>

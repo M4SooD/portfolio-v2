@@ -9,15 +9,7 @@ const jakarta = localFont({
   src: './fonts/plus-jakarta-sans-latin.woff2',
   weight: '400 700',
   variable: '--font-jakarta',
-  display: 'optional',
-});
-
-const jetbrainsMono = localFont({
-  src: './fonts/jetbrains-mono-latin.woff2',
-  weight: '400 600',
-  variable: '--font-jetbrains-mono',
   display: 'swap',
-  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -97,7 +89,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${jakarta.variable} ${jetbrainsMono.variable}`}
+      className={jakarta.variable}
       suppressHydrationWarning
     >
       <body className="flex min-h-screen flex-col">
