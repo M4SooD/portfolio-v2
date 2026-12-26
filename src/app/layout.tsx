@@ -9,7 +9,7 @@ const jakarta = localFont({
   src: './fonts/plus-jakarta-sans-latin.woff2',
   weight: '400 700',
   variable: '--font-jakarta',
-  display: 'swap',
+  display: 'optional',
 });
 
 const jetbrainsMono = localFont({
