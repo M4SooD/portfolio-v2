@@ -11,7 +11,7 @@ const Photo = () => {
     src: profilePhoto,
     alt: '',
     fill: true,
-    quality: 92,
+    quality: 80,
     sizes: photoSizes,
   });
 
@@ -33,7 +33,7 @@ const Photo = () => {
           <Image
             src={profilePhoto}
             fill
-            quality={92}
+            quality={80}
             placeholder="blur"
             alt="Masoud Mousavi, Senior Front-End Engineer"
             className="object-cover object-top"

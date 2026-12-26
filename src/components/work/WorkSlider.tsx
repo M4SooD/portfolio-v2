@@ -34,10 +34,8 @@ const WorkSlider = ({ projects, handleSlideChange, onSwiper }: WorkSliderProps) 
                   <Image
                     src={isFirst ? rbtexPreview : project.image}
                     fill
-                    priority={isFirst}
                     fetchPriority={isFirst ? 'high' : 'low'}
                     loading={isFirst ? 'eager' : 'lazy'}
-                    placeholder={isFirst ? 'blur' : 'empty'}
                     quality={75}
                     className={
                       project.imageFit === 'contain'
@@ -45,7 +43,7 @@ const WorkSlider = ({ projects, handleSlideChange, onSwiper }: WorkSliderProps) 
                         : 'object-cover object-top'
                     }
                     alt={`${project.title} project preview`}
-                    sizes="(min-width: 1280px) 680px, (min-width: 1024px) 56vw, calc(100vw - 40px)"
+                    sizes="(min-width: 1280px) 680px, (min-width: 1024px) 56vw, (max-width: 639px) 50vw, calc(100vw - 40px)"
                   />
                 ) : (
                   <div className="absolute inset-0 grid place-items-center p-6 pb-16 text-center sm:p-8">
