@@ -49,6 +49,7 @@ export const projects: Project[] = [
     liveLabel: 'Visit company website',
     role: 'Senior Front-End Developer',
     period: 'Dec 2024 – Present · Remote',
+    hasDeepDive: true,
     highlights: [
       '~30% faster initial bundle load times via dynamic code splitting, asset preloading, and tree shaking',
       'Resilient WebSocket synchronization and optimistic UI mutations for real-time balance accuracy',
@@ -138,6 +139,7 @@ export const projects: Project[] = [
     liveLabel: 'Visit company website',
     role: 'Front-End Developer',
     period: 'Apr 2022 – Mar 2023',
+    hasDeepDive: true,
     highlights: [
       '~25 interfaces from Figma using CSS Logical Properties for Persian RTL & English LTR',
       'Interactive, animated corporate meeting-room booking calendar using react-big-calendar',

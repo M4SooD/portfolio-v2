@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, Check, Github, Layers, Lightbulb, Terminal } from 'lucide-react';
-import { deepDives, getDeepDiveBySlug } from '@/constants/deep-dives';
+import { deepDives, getDeepDiveBySlug, getDeepDivesByProject } from '@/constants/deep-dives';
 
 interface DeepDivePageProps {
   params: Promise<{ slug: string }>;
@@ -35,13 +35,18 @@ export default async function DeepDivePage({ params }: DeepDivePageProps) {
     notFound();
   }
 
-  const relatedNotes = deepDives.filter((item) => item.slug !== note.slug);
+  const sameProjectNotes = getDeepDivesByProject(note.projectSlug).filter(
+    (item) => item.slug !== note.slug,
+  );
+  const relatedNotes = deepDives
+    .filter((item) => item.projectSlug !== note.projectSlug)
+    .slice(0, 4);
 
   return (
     <article className="section-shell">
       <div className="container max-w-4xl">
         <Link
-          href={`/work?project=${note.slug}`}
+          href={`/work?project=${note.projectSlug}`}
           prefetch={false}
           className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
         >
@@ -228,6 +233,28 @@ export default async function DeepDivePage({ params }: DeepDivePageProps) {
             <ArrowUpRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
+
+        {sameProjectNotes.length > 0 ? (
+          <aside className="mt-14 border-t border-border/80 pt-10">
+            <p className="eyebrow">More notes from {note.company}</p>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              {sameProjectNotes.map((related) => (
+                <Link
+                  key={related.slug}
+                  href={`/work/${related.slug}`}
+                  className="surface group rounded-2xl p-5 transition hover:-translate-y-0.5 hover:border-primary/30"
+                >
+                  <p className="font-mono text-[0.7rem] uppercase tracking-widest text-primary">
+                    {related.readingTime}
+                  </p>
+                  <p className="mt-2 text-base font-semibold tracking-tight transition-colors group-hover:text-primary">
+                    {related.title}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </aside>
+        ) : null}
 
         <aside className="mt-14 border-t border-border/80 pt-10">
           <p className="eyebrow">More deep dives</p>

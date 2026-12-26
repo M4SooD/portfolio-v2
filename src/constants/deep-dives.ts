@@ -15,7 +15,10 @@ export interface DeepDiveDecision {
 }
 
 export interface DeepDive {
+  /** Unique URL slug rendered at /work/[slug] */
   slug: string;
+  /** Parent project slug from src/constants/work.tsx (supports multiple notes per project) */
+  projectSlug: string;
   projectNum: string;
   title: string;
   subtitle: string;
@@ -41,7 +44,186 @@ export interface DeepDive {
 
 export const deepDives: DeepDive[] = [
   {
+    slug: 'rbtex',
+    projectSlug: 'rbtex',
+    projectNum: '01',
+    title: 'Cutting Payment Gateway Load Times by ~30% with Resilient Balance Sync',
+    subtitle:
+      'Architecting Next.js App Router crypto payment gateways and trading dashboards with route-level bundle budgets, optimistic mutations, and WebSocket reconciliation.',
+    company: 'RBTex',
+    role: 'Senior Front-End Developer',
+    period: 'Dec 2024 – Present · Remote',
+    readingTime: '4 min read',
+    stack: ['Next.js App Router', 'React 19', 'TypeScript', 'WebSockets', 'CI/CD'],
+    metrics: [
+      { value: '~30%', label: 'Reduction in initial bundle load time' },
+      { value: 'Real-Time', label: 'Balance accuracy during peak payment windows' },
+      { value: 'Strict TS', label: 'End-to-end typed payloads & PR quality gates' },
+      { value: 'App Router', label: 'Route-level code splitting & lazy boundaries' },
+    ],
+    problem:
+      'Crypto payment gateways and trading dashboards bundle heavy charting, QR/wallet tooling, and live order views. Shipping everything in the initial client chunk degraded Core Web Vitals on entry routes, while naive refetching during peak payment traffic risked showing stale or flickering balances.',
+    diagramTitle: 'Bundle splitting & balance reconciliation flow',
+    diagramSteps: [
+      {
+        stage: 'Route-Level Splitting',
+        detail: 'Next.js App Router server shells deliver critical payment UI immediately while lazy-loading heavy dashboard widgets.',
+      },
+      {
+        stage: 'Optimistic Mutation Layer',
+        detail: 'User actions apply immediate deterministic UI updates with rollback tokens if settlement fails.',
+      },
+      {
+        stage: 'WebSocket Reconciliation',
+        detail: 'Incoming balance events reconcile against pending mutation IDs so live state never drifts or double-counts.',
+      },
+      {
+        stage: 'CI Quality & Type Gates',
+        detail: 'Automated PR linting, strict TypeScript checks, and test workflows prevent regressions before merge.',
+      },
+    ],
+    decisions: [
+      {
+        title: 'Server-first route boundaries with aggressive tree-shaking',
+        rationale:
+          'Keeping layout, navigation, and static gateway chrome in Server Components—and deferring charting and secondary drawers behind dynamic imports—cut initial bundle load times by ~30%.',
+        tradeoff:
+          'Required auditing third-party imports carefully so client-only utilities did not accidentally pull barrel modules into shared chunks.',
+      },
+      {
+        title: 'Optimistic UI paired with authoritative WebSocket reconciliation',
+        rationale:
+          'Waiting for full round-trip polling made payment confirmation feel sluggish; pairing optimistic pending states with idempotent WebSocket ledger events gave instant feedback without sacrificing accuracy.',
+        tradeoff:
+          'Demanded explicit pending/settled/reverted state modeling to handle out-of-order socket frames safely.',
+      },
+      {
+        title: 'Automated PR checks and strict TypeScript typings across the team',
+        rationale:
+          'Financial UI bugs are expensive. Enforcing strict TypeScript contracts and automated CI lint/test gates raised code quality while accelerating onboarding for junior engineers.',
+        tradeoff:
+          'Upfront investment in shared type utilities and review guidelines, repaid by faster, lower-risk releases.',
+      },
+    ],
+    codeTitle: 'Illustrative pattern: Idempotent balance reconciliation',
+    codeCaption:
+      'Simplified TypeScript pattern preventing duplicate balance updates between optimistic mutations and WebSocket events (no proprietary code).',
+    codeSnippet: `type BalanceLedger = {
+  confirmed: number;
+  pending: Map<string, number>;
+};
+
+function reconcileSocketEvent(
+  ledger: BalanceLedger,
+  txId: string,
+  settledBalance: number,
+): BalanceLedger {
+  const nextPending = new Map(ledger.pending);
+  nextPending.delete(txId); // Clear optimistic delta once confirmed
+  return { confirmed: settledBalance, pending: nextPending };
+}`,
+    outcomes: [
+      'Reduced initial bundle load times by ~30% and improved Core Web Vitals via route-level code splitting, lazy loading, and tree-shaking.',
+      'Guaranteed real-time balance accuracy during peak payment windows through WebSocket synchronization and optimistic UI mutations.',
+      'Mentored junior engineers, enforced strict TypeScript typings, and automated PR linting/testing in CI pipelines.',
+    ],
+    lessons: [
+      'Performance budgets stick only when enforced at the route boundary and verified continuously in CI.',
+      'In financial UIs, optimistic updates are only safe when tied to explicit reconciliation IDs and clear pending visual states.',
+    ],
+    liveUrl: 'https://rbtex.com/',
+    liveLabel: 'Visit RBTex',
+  },
+  {
+    slug: 'divanhr',
+    projectSlug: 'divanhr',
+    projectNum: '02',
+    title: 'Zero-Downtime Strangler Fig Migration from AngularJS to React',
+    subtitle:
+      'Migrating ~30 enterprise HR screens (75% of the platform) in 5 months without halting feature delivery, while launching an internal @ui-core design system.',
+    company: 'Pendar Ideas · DivanHR',
+    role: 'Front-End Developer',
+    period: 'May 2024 – Dec 2024',
+    readingTime: '4 min read',
+    stack: ['React', 'AngularJS', 'TypeScript', 'Strangler Fig', 'Feature Flags', 'Design Systems'],
+    metrics: [
+      { value: '~30', label: 'Complex enterprise screens migrated in 5 months' },
+      { value: '75%', label: 'Of platform modernized with zero downtime' },
+      { value: '5%–8%', label: 'DAU uplift from the new "Good Vibes" feed' },
+      { value: '0', label: 'Disruptive cutover windows for enterprise clients' },
+    ],
+    problem:
+      'DivanHR’s enterprise employee operations portal ran on a legacy AngularJS/jQuery stack that slowed down UI delivery and made cross-squad consistency hard. A full rewrite would have frozen product value for months and carried unacceptable cutover risk for enterprise HR clients.',
+    diagramTitle: 'Incremental Strangler Fig architecture',
+    diagramSteps: [
+      {
+        stage: 'Side-by-Side Router',
+        detail: 'Shared navigation boundary routes each screen to either the legacy AngularJS app or the modern React bundle.',
+      },
+      {
+        stage: 'Granular Feature Flags',
+        detail: 'Per-module and per-tenant flags enable safe progressive rollouts and instant fallback if anomalies appear.',
+      },
+      {
+        stage: '@ui-core Design System',
+        detail: 'Internal modular component library and custom hooks published once and consumed across all modernized squads.',
+      },
+      {
+        stage: 'New Product Value',
+        detail: 'Net-new initiatives like the "Good Vibes" peer-recognition feed shipped natively on React from day one.',
+      },
+    ],
+    decisions: [
+      {
+        title: 'Strangler Fig with side-by-side routing over big-bang rewrite',
+        rationale:
+          'Migrating route by route let us deliver modernized screens every sprint and validate production behavior with real enterprise tenants immediately.',
+        tradeoff:
+          'Required maintaining a thin session/routing bridge during the transition, but eliminated multi-month merge freezes.',
+      },
+      {
+        title: 'Publishing @ui-core alongside the migration',
+        rationale:
+          'Instead of porting legacy jQuery widgets one-for-one, we built reusable accessible primitives and shared hooks in @ui-core so every subsequent screen migrated faster.',
+        tradeoff:
+          'Slightly slower velocity in month 1, repaid rapidly across months 2–5 as squads composed new screens from shared primitives.',
+      },
+      {
+        title: 'Proving the new stack with a high-engagement feature',
+        rationale:
+          'Shipping the "Good Vibes" peer-recognition feed with real-time celebratory triggers and leaderboards on React demonstrated immediate business ROI (+5%–8% DAU).',
+        tradeoff:
+          'Balanced technical debt paydown with visible product wins, keeping stakeholders aligned throughout the 5-month roadmap.',
+      },
+    ],
+    codeTitle: 'Illustrative pattern: Feature-flagged route boundary',
+    codeCaption:
+      'Simplified rollout guard enabling safe incremental traffic shifts per module (no proprietary code).',
+    codeSnippet: `type RolloutTarget = 'react' | 'legacy';
+
+function resolveModuleTarget(
+  moduleKey: string,
+  enabledFlags: ReadonlySet<string>,
+): RolloutTarget {
+  return enabledFlags.has(\`modernize:\${moduleKey}\`) ? 'react' : 'legacy';
+}
+
+// Instant rollback to legacy module without redeploying the entire portal`,
+    outcomes: [
+      'Migrated ~30 complex screens (75% of the enterprise platform) in 5 months with zero downtime.',
+      'Published @ui-core design system and shared custom hooks library, cutting new feature UI turnaround time across squads.',
+      'Architected the "Good Vibes" peer-recognition feed, driving a measurable 5%–8% uplift in daily active users (DAU).',
+    ],
+    lessons: [
+      'Successful migrations pair architectural safety (feature flags + instant fallback) with developer-experience leverage (shared design system).',
+      'Shipping one high-visibility product feature on the new stack builds far more organizational momentum than an invisible refactor alone.',
+    ],
+    liveUrl: 'https://divanhr.com/',
+    liveLabel: 'Visit DivanHR',
+  },
+  {
     slug: 'bitbine',
+    projectSlug: 'bitbine',
     projectNum: '03',
     title: 'Cutting High-Frequency Order-Book Renders from ~50ms to <5ms',
     subtitle:
@@ -133,93 +315,86 @@ const price = useMarketStore((state) => state.tickers[symbol]);`,
     liveLabel: 'Visit Bitbine',
   },
   {
-    slug: 'divanhr',
-    projectNum: '02',
-    title: 'Zero-Downtime Strangler Fig Migration from AngularJS to React',
+    slug: 'imorit',
+    projectSlug: 'imorit',
+    projectNum: '04',
+    title: 'Bi-Directional RTL/LTR Architecture & 5× Faster Agency Project Setup',
     subtitle:
-      'Migrating ~30 enterprise HR screens (75% of the platform) in 5 months without halting feature delivery, while launching an internal @ui-core design system.',
-    company: 'Pendar Ideas · DivanHR',
+      'Standardizing CSS Logical Properties and a reusable Sass starter kit across ~25 client interfaces while consistently securing 90+ Lighthouse performance scores.',
+    company: 'Imorit',
     role: 'Front-End Developer',
-    period: 'May 2024 – Dec 2024',
-    readingTime: '4 min read',
-    stack: ['React', 'AngularJS', 'TypeScript', 'Strangler Fig', 'Feature Flags', 'Design Systems'],
+    period: 'Apr 2022 – Mar 2023',
+    readingTime: '3 min read',
+    stack: ['React', 'Sass/SCSS', 'CSS Logical Properties', 'react-big-calendar', 'Lighthouse'],
     metrics: [
-      { value: '~30', label: 'Complex enterprise screens migrated in 5 months' },
-      { value: '75%', label: 'Of platform modernized with zero downtime' },
-      { value: '5%–8%', label: 'DAU uplift from the new "Good Vibes" feed' },
-      { value: '0', label: 'Disruptive cutover windows for enterprise clients' },
+      { value: '~25', label: 'Responsive Figma-to-React interfaces delivered' },
+      { value: '5h → 1h', label: 'Initial project bootstrap & setup time' },
+      { value: '90+', label: 'Consistent Google Lighthouse performance scores' },
+      { value: 'RTL/LTR', label: 'Single-stylesheet bi-directional layout stability' },
     ],
     problem:
-      'DivanHR’s enterprise employee operations portal ran on a legacy AngularJS/jQuery stack that slowed down UI delivery and made cross-squad consistency hard. A full rewrite would have frozen product value for months and carried unacceptable cutover risk for enterprise HR clients.',
-    diagramTitle: 'Incremental Strangler Fig architecture',
+      'Delivering dozens of bespoke client products in both Persian (RTL) and English (LTR) led to duplicated directional overrides, brittle left/right spacing bugs, and ~5 hours of repetitive boilerplate setup at the start of every engagement.',
+    diagramTitle: 'Bi-directional agency UI foundation',
     diagramSteps: [
       {
-        stage: 'Side-by-Side Router',
-        detail: 'Shared navigation boundary routes each screen to either the legacy AngularJS app or the modern React bundle.',
+        stage: 'Sass Token Starter Kit',
+        detail: 'Preconfigured typography, spacing scale, breakpoints, and accessible focus rings ready in ~1 hour.',
       },
       {
-        stage: 'Granular Feature Flags',
-        detail: 'Per-module and per-tenant flags enable safe progressive rollouts and instant fallback if anomalies appear.',
+        stage: 'CSS Logical Properties',
+        detail: 'Replaced physical left/right rules with inline-start/inline-end so flipping dir="rtl" works automatically.',
       },
       {
-        stage: '@ui-core Design System',
-        detail: 'Internal modular component library and custom hooks published once and consumed across all modernized squads.',
+        stage: 'Interactive Domain Widgets',
+        detail: 'Built complex client-facing components like an animated meeting-room booking calendar with react-big-calendar.',
       },
       {
-        stage: 'New Product Value',
-        detail: 'Net-new initiatives like the "Good Vibes" peer-recognition feed shipped natively on React from day one.',
+        stage: 'Lighthouse Quality Bar',
+        detail: 'Verified responsive images, semantic markup, and Core Web Vitals to consistently ship 90+ Lighthouse scores.',
       },
     ],
     decisions: [
       {
-        title: 'Strangler Fig with side-by-side routing over big-bang rewrite',
+        title: 'CSS Logical Properties over separate RTL override stylesheets',
         rationale:
-          'Migrating route by route let us deliver modernized screens every sprint and validate production behavior with real enterprise tenants immediately.',
+          'Authoring margins, paddings, borders, and alignment with logical properties eliminated an entire class of RTL drift bugs whenever designs changed.',
         tradeoff:
-          'Required maintaining a thin session/routing bridge during the transition, but eliminated multi-month merge freezes.',
+          'Required establishing strict CSS conventions for the team, but cut bi-directional QA time dramatically.',
       },
       {
-        title: 'Publishing @ui-core alongside the migration',
+        title: 'Reusable Sass component framework & project starter kit',
         rationale:
-          'Instead of porting legacy jQuery widgets one-for-one, we built reusable accessible primitives and shared hooks in @ui-core so every subsequent screen migrated faster.',
+          'Extracting common layout primitives, form controls, and build configs reduced new project setup from ~5 hours to ~1 hour without locking clients into a rigid visual theme.',
         tradeoff:
-          'Slightly slower velocity in month 1, repaid rapidly across months 2–5 as squads composed new screens from shared primitives.',
-      },
-      {
-        title: 'Proving the new stack with a high-engagement feature',
-        rationale:
-          'Shipping the "Good Vibes" peer-recognition feed with real-time celebratory triggers and leaderboards on React demonstrated immediate business ROI (+5%–8% DAU).',
-        tradeoff:
-          'Balanced technical debt paydown with visible product wins, keeping stakeholders aligned throughout the 5-month roadmap.',
+          'Kept primitives intentionally unopinionated on brand colors so each Figma design stayed pixel-accurate.',
       },
     ],
-    codeTitle: 'Illustrative pattern: Feature-flagged route boundary',
+    codeTitle: 'Illustrative pattern: Bi-directional spacing with CSS Logical Properties',
     codeCaption:
-      'Simplified rollout guard enabling safe incremental traffic shifts per module (no proprietary code).',
-    codeSnippet: `type RolloutTarget = 'react' | 'legacy';
-
-function resolveModuleTarget(
-  moduleKey: string,
-  enabledFlags: ReadonlySet<string>,
-): RolloutTarget {
-  return enabledFlags.has(\`modernize:\${moduleKey}\`) ? 'react' : 'legacy';
+      'Single-source layout rules that mirror cleanly between Persian (RTL) and English (LTR) without override files.',
+    codeSnippet: `.booking-card {
+  padding-block: 1.25rem;
+  padding-inline: 1.5rem;
+  border-inline-start: 3px solid var(--brand-accent);
+  text-align: start;
 }
 
-// Instant rollback to legacy module without redeploying the entire portal`,
+/* Zero duplicate [dir="rtl"] margin-left / padding-right overrides */`,
     outcomes: [
-      'Migrated ~30 complex screens (75% of the enterprise platform) in 5 months with zero downtime.',
-      'Published @ui-core design system and shared custom hooks library, cutting new feature UI turnaround time across squads.',
-      'Architected the "Good Vibes" peer-recognition feed, driving a measurable 5%–8% uplift in daily active users (DAU).',
+      'Delivered ~25 responsive React interfaces from Figma with stable Persian RTL & English LTR layouts.',
+      'Built an interactive, animated meeting-room booking calendar with react-big-calendar, cited as a key differentiator in client reviews.',
+      'Reduced initial project setup time from ~5 hours to ~1 hour while consistently hitting 90+ Lighthouse scores.',
     ],
     lessons: [
-      'Successful migrations pair architectural safety (feature flags + instant fallback) with developer-experience leverage (shared design system).',
-      'Shipping one high-visibility product feature on the new stack builds far more organizational momentum than an invisible refactor alone.',
+      'Invest early in directional primitives (logical properties) when building multi-language products—retrofitting RTL later is exponentially more expensive.',
+      'Even in fast-moving agency work, a lightweight starter kit pays back its setup cost by the second client project.',
     ],
-    liveUrl: 'https://divanhr.com/',
-    liveLabel: 'Visit DivanHR',
+    liveUrl: 'https://imorit.com/',
+    liveLabel: 'Visit Imorit',
   },
   {
     slug: 'song-drop',
+    projectSlug: 'song-drop',
     projectNum: '05',
     title: 'Serverless Edge Music Streaming PWA for 7,143+ Tracks',
     subtitle:
@@ -312,4 +487,8 @@ return new Response(object.body, {
 
 export function getDeepDiveBySlug(slug: string): DeepDive | undefined {
   return deepDives.find((item) => item.slug === slug);
+}
+
+export function getDeepDivesByProject(projectSlug: string): DeepDive[] {
+  return deepDives.filter((item) => item.projectSlug === projectSlug);
 }

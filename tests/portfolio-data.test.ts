@@ -66,7 +66,7 @@ describe('portfolio project data', () => {
 
   it('matches every project marked with hasDeepDive to a deep dive entry', () => {
     const deepDiveProjects = projects.filter(({ hasDeepDive }) => hasDeepDive);
-    expect(deepDiveProjects).toHaveLength(3);
+    expect(deepDiveProjects).toHaveLength(5);
 
     for (const project of deepDiveProjects) {
       expect(getDeepDiveBySlug(project.slug)).toBeDefined();

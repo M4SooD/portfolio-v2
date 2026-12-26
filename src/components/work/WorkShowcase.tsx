@@ -137,11 +137,11 @@ const WorkShowcase = () => {
           ))}
         </ul>
 
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-7 flex flex-wrap items-center gap-2.5">
           {project.hasDeepDive ? (
             <Link
               href={`/work/${project.slug}`}
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5"
             >
               <BookOpen aria-hidden="true" className="size-4" />
               Read deep dive
@@ -153,9 +153,9 @@ const WorkShowcase = () => {
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex h-12 items-center gap-2 rounded-full px-5 text-sm font-semibold transition hover:-translate-y-0.5 ${
+              className={`inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold transition hover:-translate-y-0.5 ${
                 project.hasDeepDive
-                  ? 'border border-border bg-card/65 shadow-sm hover:border-primary/35 hover:text-primary'
+                  ? 'border border-border bg-card shadow-sm hover:border-primary/40 hover:text-primary dark:bg-card/70'
                   : 'bg-primary text-primary-foreground'
               }`}
             >
@@ -168,22 +168,25 @@ const WorkShowcase = () => {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-card/65 px-5 text-sm font-semibold shadow-sm transition hover:border-primary/35 hover:text-primary"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-card px-5 text-sm font-semibold shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary dark:bg-card/70"
             >
               <Github aria-hidden="true" className="size-4" />
               Source code
             </Link>
-          ) : project.kind === 'professional' ? (
-            <span className="inline-flex h-12 items-center gap-2 rounded-full border border-border/80 bg-card/55 px-5 text-sm font-medium text-muted-foreground">
-              <LockKeyhole aria-hidden="true" className="size-4" />
+          ) : null}
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4 text-xs text-muted-foreground">
+          <span className="font-mono">
+            {String(activeProjectIndex + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+          </span>
+          {!project.github && project.kind === 'professional' ? (
+            <span className="inline-flex items-center gap-1.5">
+              <LockKeyhole aria-hidden="true" className="size-3.5 text-primary/80" />
               Private company code
             </span>
           ) : null}
         </div>
-
-        <p className="mt-8 text-xs text-muted-foreground">
-          {String(activeProjectIndex + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
-        </p>
       </article>
 
       <div className="order-1 min-w-0 lg:order-2">
