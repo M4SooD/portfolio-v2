@@ -1,6 +1,14 @@
 import type { MetadataRoute } from 'next';
+import { deepDives } from '@/constants/deep-dives';
 
-const routes = ['', '/services', '/resume', '/work', '/contact'];
+const routes = [
+  '',
+  '/services',
+  '/resume',
+  '/work',
+  ...deepDives.map((item) => `/work/${item.slug}`),
+  '/contact',
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({

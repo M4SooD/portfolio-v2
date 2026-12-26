@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Clock3, Mail, MapPin, Phone } from 'lucide-react';
 import ContactForm from '@/components/contact/ContactForm';
+import { CopyEmailButton } from '@/components/contact/CopyEmailButton';
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -69,6 +70,7 @@ export default function ContactPage() {
                     <div>
                       <p className="text-xs uppercase tracking-widest text-muted-foreground">{item.label}</p>
                       <p className="mt-1 text-sm leading-6">{value}</p>
+                      {item.label === 'Email' ? <CopyEmailButton email={item.value} /> : null}
                     </div>
                   </li>
                 );

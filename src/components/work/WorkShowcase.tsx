@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Check, Github, LockKeyhole } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, Check, Github, LockKeyhole } from 'lucide-react';
 import type { Swiper as SwiperType } from 'swiper';
 import { projects } from '@/constants/work';
 import WorkSlider from './WorkSlider';
@@ -138,12 +138,26 @@ const WorkShowcase = () => {
         </ul>
 
         <div className="mt-8 flex flex-wrap gap-3">
+          {project.hasDeepDive ? (
+            <Link
+              href={`/work/${project.slug}`}
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5"
+            >
+              <BookOpen aria-hidden="true" className="size-4" />
+              Read deep dive
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+          ) : null}
           {project.live ? (
             <Link
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5"
+              className={`inline-flex h-12 items-center gap-2 rounded-full px-5 text-sm font-semibold transition hover:-translate-y-0.5 ${
+                project.hasDeepDive
+                  ? 'border border-border bg-card/65 shadow-sm hover:border-primary/35 hover:text-primary'
+                  : 'bg-primary text-primary-foreground'
+              }`}
             >
               {project.liveLabel ?? 'View live project'}
               <ArrowUpRight aria-hidden="true" className="size-4" />

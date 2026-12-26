@@ -2,6 +2,7 @@ import { existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { projects } from '@/constants/work';
+import { getDeepDiveBySlug } from '@/constants/deep-dives';
 
 describe('portfolio project data', () => {
   it('keeps project ordering and identifiers unique without beginner templates', () => {
@@ -61,5 +62,14 @@ describe('portfolio project data', () => {
       github: 'https://github.com/M4SooD/song-drop',
       image: '/assets/work/song-drop.png',
     });
+  });
+
+  it('matches every project marked with hasDeepDive to a deep dive entry', () => {
+    const deepDiveProjects = projects.filter(({ hasDeepDive }) => hasDeepDive);
+    expect(deepDiveProjects).toHaveLength(3);
+
+    for (const project of deepDiveProjects) {
+      expect(getDeepDiveBySlug(project.slug)).toBeDefined();
+    }
   });
 });

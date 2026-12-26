@@ -22,6 +22,7 @@ export interface Project {
   role?: string;
   period?: string;
   highlights?: string[];
+  hasDeepDive?: boolean;
 }
 
 export const projects: Project[] = [
@@ -77,6 +78,7 @@ export const projects: Project[] = [
     liveLabel: 'Visit DivanHR',
     role: 'Front-End Developer',
     period: 'May 2024 – Dec 2024',
+    hasDeepDive: true,
     highlights: [
       'Strangler Fig migration of ~30 screens (75% of platform) in 5 months with zero downtime',
       'Built and published the modular @ui-core design system and shared custom hooks library',
@@ -106,6 +108,7 @@ export const projects: Project[] = [
     liveLabel: 'Visit Bitbine',
     role: 'Front-End Developer',
     period: 'May 2023 – Apr 2024',
+    hasDeepDive: true,
     highlights: [
       '2,000–3,000 concurrent WebSocket sessions with exponential backoff and delta-merging',
       'Map-based O(1) state structures cut ~300ms market tick renders from ~50ms to <5ms',
@@ -166,6 +169,7 @@ export const projects: Project[] = [
     github: 'https://github.com/M4SooD/song-drop',
     role: 'Creator & Architect',
     period: 'Open-Source · Live',
+    hasDeepDive: true,
     highlights: [
       '7,143+ tracks delivered with HTTP 206 Range streaming and Cloudflare Edge Cache',
       'Offline-first playback powered by Service Workers and IndexedDB storage',
