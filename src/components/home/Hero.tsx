@@ -29,7 +29,7 @@ const Hero = () => {
           </p>
           <h1 className="max-w-3xl text-4xl font-semibold leading-[1.06] tracking-[-0.06em] text-balance sm:text-6xl xl:text-[4.5rem]">
             I build fast, scalable interfaces that make{' '}
-            <span className="bg-linear-to-r from-primary to-cyan-300 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-emerald-700 via-teal-600 to-cyan-700 bg-clip-text text-transparent dark:from-primary dark:via-emerald-300 dark:to-cyan-300">
               complex products feel simple.
             </span>
           </h1>
@@ -43,7 +43,7 @@ const Hero = () => {
             <Link
               href="/work"
               prefetch={false}
-              className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(82,242,173,0.2)]"
+              className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(4,120,87,0.22)] dark:hover:shadow-[0_12px_30px_rgba(82,242,173,0.2)]"
             >
               View selected work
               <ArrowRight aria-hidden="true" className="size-4" />
@@ -51,7 +51,7 @@ const Hero = () => {
             <a
               href="/assets/Masoud%20Mousavi%20-%20Senior%20Front-End%20Engineer.pdf"
               download="Masoud Mousavi - Senior Front-End Engineer.pdf"
-              className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-border bg-card/65 px-6 text-sm font-semibold shadow-sm transition hover:border-primary/40 hover:bg-primary/8 hover:text-primary"
+              className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-border bg-card px-6 text-sm font-semibold shadow-sm transition hover:border-primary/40 hover:bg-primary/6 hover:text-primary dark:bg-card/65 dark:hover:bg-primary/8"
             >
               Download résumé
               <Download aria-hidden="true" className="size-4" />

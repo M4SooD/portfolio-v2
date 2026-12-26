@@ -28,30 +28,30 @@
 }
 
 :root {
-  --background: #f5f8f7;
-  --foreground: #0e1c18;
+  --background: #fafafa;
+  --foreground: #09090b;
   --card: #ffffff;
-  --card-foreground: #0e1c18;
+  --card-foreground: #09090b;
   --popover: #ffffff;
-  --popover-foreground: #0e1c18;
-  --primary: #087a55;
+  --popover-foreground: #09090b;
+  --primary: #047857;
   --primary-foreground: #ffffff;
-  --secondary: #eaf1ef;
-  --secondary-foreground: #14231e;
-  --muted: #eaf1ef;
-  --muted-foreground: #52625d;
-  --accent: #087a55;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --accent: #047857;
   --accent-foreground: #ffffff;
-  --destructive: #c9374f;
+  --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: #d5e0dc;
-  --input: #edf3f1;
-  --ring: #087a55;
-  --ambient-primary: rgb(8 122 85 / 0.1);
-  --ambient-secondary: rgb(14 116 144 / 0.07);
-  --grid-line: rgb(14 28 24 / 0.045);
-  --scrollbar: #8da39c;
-  --surface-shadow: 0 24px 70px rgb(22 55 44 / 0.1);
+  --border: #e4e4e7;
+  --input: #ffffff;
+  --ring: #047857;
+  --ambient-primary: rgb(16 185 129 / 0.06);
+  --ambient-secondary: rgb(14 165 233 / 0.05);
+  --grid-line: rgb(9 9 11 / 0.032);
+  --scrollbar: #a1a1aa;
+  --surface-shadow: 0 1px 2px rgb(9 9 11 / 0.04), 0 12px 32px -12px rgb(9 9 11 / 0.08);
 }
 
 .dark {
@@ -145,7 +145,7 @@
 }
 
 @utility surface {
-  @apply border border-border/80 bg-card/80 backdrop-blur-sm;
+  @apply border border-border/90 bg-card/95 backdrop-blur-sm dark:border-border/80 dark:bg-card/80;
   box-shadow: var(--surface-shadow);
 }
 
